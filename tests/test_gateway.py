@@ -12,7 +12,7 @@ from shared.protocol import MAX_MESSAGE_BYTES, close_writer, make_message, read_
 class GatewayTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         # Port 0 is only used internally in tests for an OS-assigned free port.
-        self.gateway = Gateway(Settings(tcp_port=0, command_timeout=0.15, first_message_timeout=0.2))
+        self.gateway = Gateway(Settings(udp_port=0, tcp_port=0, command_timeout=0.15, first_message_timeout=0.2))
         await self.gateway.start()
         self.host, self.port = self.gateway.address[:2]
         self.writers = []

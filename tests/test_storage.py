@@ -16,7 +16,7 @@ class StorageTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.db_path = Path(self.tmp.name) / "events.sqlite"
-        self.gateway = Gateway(Settings(tcp_port=0, command_timeout=0.2))
+        self.gateway = Gateway(Settings(udp_port=0, tcp_port=0, command_timeout=0.2))
         self.store = attach_event_log(self.gateway, EventLogStore(self.db_path))
         await self.store.start()
         await self.gateway.start()

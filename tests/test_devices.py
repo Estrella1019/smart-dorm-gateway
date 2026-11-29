@@ -29,7 +29,7 @@ class LightTests(unittest.TestCase):
 
 class HeartbeatTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        self.gateway = Gateway(Settings(tcp_port=0))
+        self.gateway = Gateway(Settings(udp_port=0, tcp_port=0))
         await self.gateway.start()
         self.host, self.port = self.gateway.address[:2]
         self.heartbeats = []
@@ -78,7 +78,7 @@ class ReconnectTests(unittest.IsolatedAsyncioTestCase):
         self.gateway = None
         self.task = None
         # Reserve a free port, then release it so tests can start and stop gateways on it.
-        probe = Gateway(Settings(tcp_port=0))
+        probe = Gateway(Settings(udp_port=0, tcp_port=0))
         await probe.start()
         self.port = probe.address[1]
         await probe.close()
@@ -91,7 +91,7 @@ class ReconnectTests(unittest.IsolatedAsyncioTestCase):
             await self.gateway.close()
 
     async def start_gateway(self):
-        self.gateway = Gateway(Settings(tcp_port=self.port))
+        self.gateway = Gateway(Settings(udp_port=0, tcp_port=self.port))
         await self.gateway.start()
 
     async def wait_registered(self):

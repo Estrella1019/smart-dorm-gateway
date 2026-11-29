@@ -13,7 +13,7 @@ from web.server import create_app
 
 class WebTests(unittest.IsolatedAsyncioTestCase):
     async def test_logs_limit_validation(self):
-        gateway = Gateway(Settings(tcp_port=0))
+        gateway = Gateway(Settings(udp_port=0, tcp_port=0))
         tmp = tempfile.TemporaryDirectory()
         store = attach_event_log(gateway, EventLogStore(Path(tmp.name) / "events.sqlite"))
         await store.start()
@@ -33,7 +33,7 @@ class WebTests(unittest.IsolatedAsyncioTestCase):
             tmp.cleanup()
 
     async def test_real_socket_light_and_websocket(self):
-        gateway = Gateway(Settings(tcp_port=0))
+        gateway = Gateway(Settings(udp_port=0, tcp_port=0))
         await gateway.start()
         client = TestClient(TestServer(create_app(gateway)))
         await client.start_server()

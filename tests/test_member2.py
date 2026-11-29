@@ -8,7 +8,7 @@ from shared.protocol import close_writer, make_message, read_message, send_messa
 class Member2ReliableTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         # command_timeout 设得很短，方便快速触发重试
-        self.gateway = Gateway(Settings(tcp_port=0, command_timeout=0.1, first_message_timeout=0.2))
+        self.gateway = Gateway(Settings(udp_port=0, tcp_port=0, command_timeout=0.1, first_message_timeout=0.2))
         await self.gateway.start()
         self.host, self.port = self.gateway.address[:2]
         self.writers = []
